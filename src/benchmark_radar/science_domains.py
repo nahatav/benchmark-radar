@@ -202,6 +202,125 @@ _RULES: Final[dict[str, dict[str, tuple[Any, ...]]]] = {
             r"analytical method development",
         ),
     },
+    # Earth and climate science: weather, climate, hydrology, oceans, the
+    # cryosphere and the solid Earth (issue #511). The corpus mixes these
+    # with agronomy, civil engineering, economics and planetary science that
+    # borrow the same words, so most terms only count as collocations; the
+    # notes say which false positives each one avoids. Precision was checked
+    # by hand on random samples of the tagged records in the committed
+    # snapshots.
+    "earth": {
+        "match": (
+            # Bare "climate" is mostly social or policy prose ("climate
+            # change and security", "trust in climate scientists").
+            r"climate[- ](?:model|models|modell?ing|simulations?|projections?|science|"
+            r"datasets?|data|emulat\w*|reanalys\w*|variab\w*|extremes?|forecast\w*|"
+            r"dynamics|system)",
+            r"climate change projections?",
+            # "space weather" is heliophysics, not the Earth system.
+            r"(?<!space )(?<!space-)weather[- ](?:forecast\w*|prediction|models?|"
+            r"stations?|radar|extremes?)",
+            r"extreme weather",
+            r"numerical weather",
+            r"nwp\b",
+            # Bare "precipitation" is also the chemistry sense (corrosion
+            # inhibitors, crystal structure prediction, hydrogels).
+            r"precipitation (?:data|datasets?|forecast\w*|estimat\w*|products?|"
+            r"extremes?|nowcast\w*|fields?|radar|downscal\w*|bias)",
+            r"(?:daily|monthly|annual|extreme|heavy|gridded|satellite) precipitation",
+            # Bare "rainfall" turns up as a covariate in road-safety and
+            # crop papers.
+            r"rainfall[- ](?:data|datasets?|forecast\w*|runoff|estimat\w*|intensity|"
+            r"events?|extremes?|nowcast\w*|patterns?|variab\w*|erosivity)",
+            r"(?:heavy|extreme|daily|monthly|annual|monsoon) rainfall",
+            r"streamflow",
+            r"runoff\b",
+            r"river discharge",
+            r"hydrolog",
+            r"evapotranspiration",
+            r"groundwater",
+            r"aquifer",
+            r"soil moisture",
+            r"snowpack",
+            r"snow water equivalent",
+            r"snowmelt",
+            r"atmospheric (?:science|chemistry|models?|dynamics|reanalysis|"
+            r"composition|rivers?|boundary)",
+            r"oceanograph",
+            r"ocean (?:models?|reanalysis|currents?|temperature|heat|circulation|"
+            r"dynamics|color)",
+            # "Above sea level" (an elevation) is masked below.
+            r"sea surface temperature",
+            r"sea ice",
+            r"sea level",
+            # Bare "reanalysis" is mostly re-analysis of genomic or
+            # spectrometry data.
+            r"(?:atmospheric|climate|ocean|global) reanalys\w*",
+            r"era5\b",
+            r"merra-?2\b",
+            r"jra-?55\b",
+            r"cmip\d*\b",
+            r"earth system",
+            r"geoscien",
+            r"geophysic",
+            # Bare "earthquake" and "seismic" are mostly structural
+            # engineering and supply-chain risk.
+            r"seismolog",
+            r"seismic (?:waves?|events?|hazard|signals?|wavefields?|tomography|"
+            r"catalog\w*|monitoring)",
+            r"induced seismicity",
+            r"earthquake (?:catalog\w*|detection|forecast\w*|early warning|magnitude|"
+            r"location|ground motion|sequences?|rupture|prediction|simulation)",
+            r"volcan",
+            r"glacier",
+            r"glaciolog",
+            r"permafrost",
+            r"ice sheet",
+            # Bare "typhoon" and "hurricane" also name products and models.
+            r"tropical cyclones?",
+            r"(?:hurricane|typhoon) (?:tracks?|intensity|intensification|"
+            r"forecast\w*|landfall)",
+            r"flood (?:forecast\w*|inundation|risk|mapping|extent|prediction)",
+            r"flash flood",
+            # Bare "drought" is mostly plant drought tolerance.
+            r"drought (?:index|indices|monitoring|forecast\w*|prediction|events?|"
+            r"severity|propagation)",
+            r"(?:flash|meteorological|hydrological|agricultural) drought",
+            # Bare "wildfire" covers wood grading and community-resilience
+            # studies.
+            r"wildfire (?:detection|spread|risk|forecast\w*|prediction|danger|"
+            r"ignition|mapping|segmentation|susceptibility|perimeters?|emissions?)",
+            r"active[- ]fire",
+            r"burned area",
+            # Indoor air and adsorption chemistry are not the atmosphere.
+            r"(?:ambient|urban|outdoor) air (?:quality|pollution)",
+            r"air quality (?:forecast\w*|monitoring|index|models?|prediction)",
+            r"air pollution (?:forecast\w*|monitoring|exposure|modell?ing)",
+        ),
+        "conditional": (),
+        "mask": (
+            r"above (?:mean )?sea level",
+            r"m a\.?s\.?l\b",
+            r"underwater (?:robots?|vehicles?|embodied|manipulation)",
+            r"structural (?:health )?monitoring",
+            r"seismic (?:performance|design|retrofit|isolation)",
+            r"seismic response of (?:buildings?|structures?)",
+            r"indoor air (?:quality|pollution)"
+            r"(?: (?:monitoring|forecast\w*|index|models?|prediction|exposure))?",
+        ),
+        # Planetary science and structural engineering share the
+        # vocabulary but are not the Earth system.
+        "veto": (
+            r"exoplanet",
+            r"brown dwarfs?\b",
+            r"jwst\b",
+            # Lunar science, not a lunar calendar.
+            r"lunar (?:science|surface|regolith|craters?|samples?|missions?|exploration|terrain)",
+            r"martian\b",
+            r"shear walls?\b",
+            r"\d+-stor(?:e)?y building",
+        ),
+    },
 }
 
 # Order here is the published tag order; keep it stable.

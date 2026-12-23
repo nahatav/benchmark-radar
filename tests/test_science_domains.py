@@ -211,7 +211,122 @@ def test_not_tagged(title, summary):
     assert derive_science_domains(title, summary) == []
 
 
+EARTH_TAGGED = [
+    # Corpus titles across weather, climate, hydrology, oceans, cryosphere,
+    # seismology and fire.
+    (
+        "Machine-Learning Weather Prediction over Türkiye: A Station-Based, Terrain-Stratified "
+        "Benchmark of Global AI Forecasting Models",
+        "",
+    ),
+    (
+        "ExtremePhysBench: Do AI Weather Models Capture the Physical Structure of Extreme "
+        "Weather Events?",
+        "",
+    ),
+    (
+        "Comprehensive evaluation of multi-method bias correction for cmip6 climate models "
+        "and future scenario simulations",
+        "",
+    ),
+    (
+        "HydroTuring: A physics probe benchmark testing mass, energy and momentum conservation "
+        "in hydrologic models",
+        "",
+    ),
+    (
+        "SoMoBench: a quasi-global benchmark dataset for data-driven soil moisture modelling "
+        "with in situ-derived targets",
+        "",
+    ),
+    (
+        "ExtremeOceanBench: Benchmarking Global Ocean Forecasting Models Under Extreme Events",
+        "Global ocean models forecast ocean temperature and currents.",
+    ),
+    (
+        "Random analog prediction provides a benchmark for seasonal Arctic sea ice extent "
+        "forecasting",
+        "",
+    ),
+    ("ISFBD — Induced Seismicity Forecasting Benchmark Dataset", ""),
+    (
+        "Can Multimodal LLMs Predict Rapid Intensification? A Leakage-Controlled Zero-Shot "
+        "Benchmark for Tropical Cyclones",
+        "",
+    ),
+    (
+        "A Sentinel-2 benchmark dataset for deep-learning active-fire segmentation across 25 "
+        "California wildfires",
+        "",
+    ),
+    ("Multi-Horizon SPI Drought Forecast Skill under Alternative Accumulation Protocols", ""),
+    # A lunar calendar is not lunar science.
+    (
+        'Data and code for "Climate change is decoupling fixed calendrical knowledge from the '
+        'natural events it once predicted"',
+        "Uses climate model output and a lunar calendar.",
+    ),
+]
+
+EARTH_NOT_TAGGED = [
+    # Chemistry's precipitation.
+    (
+        "Benchmarking computational methods for crystal structure prediction using experimental "
+        "enantiomer excess",
+        "Solvent precipitation and crystallisation outcomes.",
+    ),
+    # Plant drought tolerance is agronomy.
+    ("Dataset for: Evaluation of drought tolerance in native potato varieties", ""),
+    # Re-analysis of other data.
+    (
+        "Data and analysis code for: Cross-Context Reproducibility of Molecular Signatures in "
+        "Chronic Prostatitis",
+        "A reanalysis of public transcriptomic cohorts.",
+    ),
+    # Structural engineering.
+    (
+        "Data and code for: Seismic performance of steel moment frames with fluid viscous "
+        "dampers at sub-zero temperatures",
+        "",
+    ),
+    (
+        "A Dataset of Seismic and Ambient Vibration Records from a 16-Story Building in "
+        "Bucharest, Romania",
+        "Seismic monitoring of the building during earthquake sequences.",
+    ),
+    # Elevation, not sea level.
+    ("The model farm's parameters: coffee, plantain and cacao", "Located 1,400 m above sea level."),
+    # Space weather and planetary atmospheres.
+    ("flarientglobal/space-weather-forecast-benchmark", ""),
+    ("ASTER - Agentic Science Toolkit for Exoplanet Research", "Atmospheric models of exoplanets."),
+    (
+        "SomBench: Benchmark Dataset for Advancing Machine Learning in Lunar Science",
+        "Lunar surface volcanic features.",
+    ),
+    # Product names and social science.
+    ("Typhoon OCR 2: From Thai Document Transcription to Multilingual, Multi-Task OCR", ""),
+    ("Blind LLM forecasts for the Pfänder et al. megastudy on trust in climate scientists", ""),
+    (
+        "Building community resilience during energy loss: insights from wildfire safety events "
+        "in California",
+        "",
+    ),
+    # Indoor air.
+    ("Low-Cost Sensor Calibration for Indoor Air Quality Monitoring", "Indoor air sensors."),
+]
+
+
+@pytest.mark.parametrize(("title", "summary"), EARTH_TAGGED)
+def test_earth_tagged(title, summary):
+    assert derive_science_domains(title, summary) == ["earth"]
+
+
+@pytest.mark.parametrize(("title", "summary"), EARTH_NOT_TAGGED)
+def test_earth_not_tagged(title, summary):
+    assert derive_science_domains(title, summary) == []
+
+
 def test_published_domains_and_missing_text():
-    assert SCIENCE_DOMAINS == ("neuroscience",)
+    assert SCIENCE_DOMAINS == ("neuroscience", "earth")
     assert science_domains_for_record({}) == []
     assert science_domains_for_record({"title": None, "summary": None}) == []
